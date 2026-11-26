@@ -22,3 +22,10 @@ For very small `x` the recurrence for `j_n` suffers cancellation, so this librar
 
 - `spherical_jn(n, x)` — spherical Bessel function of the first kind.  Raises `ValueError` if `n < 0`.
 - `spherical_yn(n, x)` — spherical Bessel function of the second kind.  Raises `ValueError` if `n < 0` or `x <= 0`.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
